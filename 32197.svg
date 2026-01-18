@@ -3,6 +3,16 @@ if(typeof(top) != "undefined")
 {
 	top.ShowPaper = ShowPaper;
 }
+	function GoTo(url){
+  try { top.location.href = url; }
+  catch(e){ window.location.href = url; }
+}
+
+function TapNavigate(evt, url){
+  if (evt && evt.preventDefault) evt.preventDefault();
+  if (evt && evt.stopPropagation) evt.stopPropagation();
+  GoTo(url);
+}
 function ShowHotSpot(evt,hotspotid)
 {
 	var svgDocument = evt.target.ownerDocument;
